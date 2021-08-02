@@ -284,7 +284,7 @@ public class WalkTheDog {
      *     dog or required dog position
      * 3 - The location does not conflict with a leash
      *
-     * @param owner The two-character owner placement string
+     * @param owner The owner placement string
      * @return True if placement string is a valid owner location, False
      * otherwise.
      */
@@ -301,12 +301,13 @@ public class WalkTheDog {
      *     or required owner position
      * 4 - The location does not conflict with a leash
      *
-     * @param dog The two-character dog placement string
+     * @param dog The dog placement string
      * @return True if placement string is a valid dog location, False otherwise.
      */
     public boolean isDogLocationValid(String dog) {
         return false; // FIXME Task 9 (CR)
     }
+
 
     /**
      * Assuming a valid dog/owner placement string, return an array of locations
