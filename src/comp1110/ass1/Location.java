@@ -143,6 +143,11 @@ public class Location {
         return Math.abs(this.x - other.x) + Math.abs(this.y - other.y);
     }
 
+    // Returns the square of the distance between this location and another
+    public int euclideanDistance(Location other) {
+        return (int) Math.pow((this.x - other.x), 2) + (int) Math.pow((this.y - other.y), 2);
+    }
+
     /**
      * Returns whether or not the current instance of location is adjacent to a
      * given other location.

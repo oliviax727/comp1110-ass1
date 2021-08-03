@@ -262,7 +262,37 @@ public class WalkTheDog {
      * otherwise
      */
     public boolean checkLeash(String placement, int leashLength) {
-        return false; // FIXME Task 6 (P)
+        String[] locArr = splitLoc(placement);
+        Location dog = new Location(locArr[0]);
+        Location owner = new Location(locArr[1]);
+
+        return isPlacementWellFormed(placement)
+                && (dog.manhattanDistance(owner) == leashLength)
+                && checkTree(dog, owner, leashLength);
+    }
+
+    // Splits a placement string into owner and dog pieces
+    private String[] splitLoc(String placement) {
+        String[] pl = placement.split("");
+        if (pl.length == 4) {
+            return new String[] {pl[0] + pl[1], pl[2] + pl[3]};
+        } else if (pl.length == 2) {
+            return new String[] {placement, placement};
+        }else {
+            return new String[] {"55", "55"};
+        }
+    }
+
+    // Checks if the leash is straight and if it is then checks if the tree is
+    // in the correct manhattan distance from both (forcing a 90-degree angle)
+    private boolean checkTree(Location dog, Location owner, int max) {
+        if (dog.euclideanDistance(owner) == max*max) {
+            return true; // Only straight leashes have the property Euclidean = Manhattan
+        } else {
+            Location tree = this.getTree();
+            return tree.manhattanDistance(owner) < max && tree.manhattanDistance(owner) > 0
+                    && tree.manhattanDistance(dog) < max && tree.manhattanDistance(dog) > 0;
+        }
     }
 
 
