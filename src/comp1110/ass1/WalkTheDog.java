@@ -1,5 +1,7 @@
 package comp1110.ass1;
 
+import java.util.Set;
+
 public class WalkTheDog {
 
     /** The location of the tree, initialised to off board */
@@ -227,7 +229,14 @@ public class WalkTheDog {
      * @return True if placement string is well formed, False otherwise
      */
     public static boolean isPlacementWellFormed(String placement) {
-        return false; // FIXME Task 5 (P)
+        boolean alphacheck = true;
+        Set<String> alphabet = Set.of("0","1","2","3");
+
+        for (String s:placement.split("")) {
+            alphacheck = alphacheck && alphabet.contains(s);
+        }
+
+        return (placement.length() == 2 || placement.length() == 4) && alphacheck;
     }
 
 
