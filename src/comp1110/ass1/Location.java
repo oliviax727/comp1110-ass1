@@ -128,7 +128,7 @@ public class Location {
      * location, False otherwise
      */
     public boolean equals(Location other) {
-        return false; // FIXME Task 3a (P)
+        return this.x == other.x && this.y == other.y;
     }
 
     /**
@@ -140,7 +140,7 @@ public class Location {
      * @return the Manhattan distance between this and other
      */
     public int manhattanDistance(Location other) {
-        return -1; // FIXME Task 3b (P)
+        return Math.abs(this.x - other.x) + Math.abs(this.y - other.y);
     }
 
     /**
@@ -154,7 +154,7 @@ public class Location {
      * @return True if this location is adjacent to other, False otherwise
      */
     public boolean isAdjacent(Location other){
-        return false; // FIXME Task 3c (P)
+        return manhattanDistance(other) == 1;
     }
 
     /**
