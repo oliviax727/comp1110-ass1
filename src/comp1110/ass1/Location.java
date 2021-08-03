@@ -114,7 +114,7 @@ public class Location {
      * @return True if this location is off the board, False otherwise
      */
     public boolean offBoard() {
-        return false; // FIXME Task 2 (P)
+        return !(getX() >= 0 && getX() <= 3 && getY() >= 0 && getY() <= 3);
     }
 
     /**
