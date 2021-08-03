@@ -352,12 +352,12 @@ public class WalkTheDog {
      * based on the following conditions:
      *
      * 1 - the placement string is well formed (see README.md)
-     * 2 - the leash must be 'taught', namely the Manhattan distance must be
+     * 2 - the leash must be 'taut', namely the Manhattan distance must be
      *     equal to the leash length
      * 3 - the leash may not be diagonal
      * 4 - the leash may bend at 90 degrees around a tree but otherwise must be
      *     straight
-     * 5 - the leash may not pass over cats, dogs or owners
+     * 5 - the leash may not pass over cats, dogs, owners or required dogs or owners
      * 6 - the leash must not cross another leash
      *
      * Note that there is no requirement to confirm that the dog and owner
