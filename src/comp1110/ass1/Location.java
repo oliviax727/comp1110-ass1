@@ -44,7 +44,8 @@ public class Location {
      * @param position an integer from 0-15
      */
     public Location(int position){
-        // FIXME Task 1a (P)
+        this.x = position % 4;
+        this.y = (position - position % 4)/4;
     }
 
     /**
@@ -57,7 +58,9 @@ public class Location {
      */
     public Location(String loc) {
         assert (loc.length() == 2);
-        // FIXME Task 1b (P)
+        char[] chars = loc.toCharArray();
+        this.x = Integer.parseInt(String.valueOf(chars[0]));
+        this.y = Integer.parseInt(String.valueOf(chars[1]));
     }
 
     /**
