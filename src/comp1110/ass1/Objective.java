@@ -151,7 +151,9 @@ public class Objective {
      */
     public static Objective newObjective(int difficulty) {
         assert difficulty >= 0 && difficulty <= 3;
-        return OBJECTIVES[0]; // FIXME Task 4 (P)
+
+        Random rand = new Random();
+        return OBJECTIVES[rand.nextInt(20)+(difficulty*20)];
     }
 
     public String getInitialState() {
