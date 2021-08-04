@@ -347,6 +347,7 @@ public class WalkTheDog {
         for (Location l: requiredDogLocs) {
             conflicts = conflicts || l.equals(o);
         }
+
         return !tree.equals(o) && !cat1.equals(o)
                 && !cat2.equals(o) && !conflictsWithLeash(o) && !conflicts;
     }
@@ -364,7 +365,25 @@ public class WalkTheDog {
      * @return True if placement string is a valid dog location, False otherwise.
      */
     public boolean isDogLocationValid(String dog) {
-        return false; // FIXME Task 9 (CR)
+        if (!isPlacementWellFormed(dog)) {
+            return false;
+        }
+
+        Location d = new Location(dog);
+        boolean conflicts = false;
+
+        for (Piece p: pieces) {
+            conflicts = conflicts || (p.getDogLoc().manhattanDistance(d) <= 1) || p.getOwnerLoc().equals(d);
+        }
+        for (Location l: requiredOwnerLocs) {
+            conflicts = conflicts || l.equals(d);
+        }
+        for (Location l: requiredDogLocs) {
+            conflicts = conflicts || (l.manhattanDistance(d) == 1);
+        }
+
+        return !tree.equals(d) && !(cat1.manhattanDistance(d) <= 1)
+                && !(cat2.manhattanDistance(d) <= 1) && !conflictsWithLeash(d) && !conflicts;
     }
 
     /**
