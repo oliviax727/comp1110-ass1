@@ -312,7 +312,13 @@ public class WalkTheDog {
      * False otherwise
      */
     public boolean conflictsWithLeash(Location loc) {
-        return false; // FIXME Task 7 (CR)
+        boolean conflicts = false;
+        for (Piece p: pieces) {
+            for (Location l: p.getLeash()) {
+                conflicts = conflicts || l.equals(loc);
+            }
+        }
+        return conflicts;
     }
 
     /**
