@@ -334,7 +334,21 @@ public class WalkTheDog {
      * otherwise.
      */
     public boolean isOwnerLocationValid(String owner) {
-        return false; // FIXME Task 8 (CR)
+        if (!isPlacementWellFormed(owner)) {
+            return false;
+        }
+
+        Location o = new Location(owner);
+        boolean conflicts = false;
+
+        for (Piece p: pieces) {
+            conflicts = conflicts || p.getDogLoc().equals(o) || p.getOwnerLoc().equals(o);
+        }
+        for (Location l: requiredDogLocs) {
+            conflicts = conflicts || l.equals(o);
+        }
+        return !tree.equals(o) && !cat1.equals(o)
+                && !cat2.equals(o) && !conflictsWithLeash(o) && !conflicts;
     }
 
     /**
