@@ -1,6 +1,10 @@
 package comp1110.ass1;
 
 import org.junit.jupiter.api.*;
+
+import java.util.Arrays;
+import java.util.Collections;
+
 import static java.util.concurrent.TimeUnit.MILLISECONDS;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -50,7 +54,7 @@ public class FindLeashTest {
     }
 
     @Test
-    public void testHorizontalRight() {
+    public void testHorizontal() {
         Objective obj = new Objective("", 1);
         for (int x = 0; x < 3; x++) {
             for (int y = 0; y < 4; y++) {
@@ -60,29 +64,15 @@ public class FindLeashTest {
                         expected[i] = new Location(x + i, y);
                     }
                     test(obj, x + "" + y + "" + (x + x_diff) + "" + y, expected);
+                    Collections.reverse(Arrays.asList(expected));
+                    test(obj, (x+x_diff) + "" + y + "" + x + "" + y, expected);
                 }
             }
         }
     }
 
     @Test
-    public void testHorizontalLeft() {
-        Objective obj = new Objective("", 1);
-        for (int x = 0; x < 3; x++) {
-            for (int y = 0; y < 4; y++) {
-                for (int x_diff = 1; x_diff + x < 4; x_diff++) {
-                    Location[] expected = new Location[x_diff + 1];
-                    for (int i = 0; i <= x_diff; i++) {
-                        expected[x_diff - i] = new Location(x + i, y);
-                    }
-                    test(obj, (x + x_diff) + "" + y + "" + x + "" + y, expected);
-                }
-            }
-        }
-    }
-
-    @Test
-    public void testVerticalUp() {
+    public void testVertical() {
         Objective obj = new Objective("", 1);
         for (int x = 0; x < 4; x++) {
             for (int y = 0; y < 3; y++) {
@@ -92,21 +82,7 @@ public class FindLeashTest {
                         expected[i] = new Location(x, y + i);
                     }
                     test(obj, x + "" + y + "" + x + "" + (y + y_diff), expected);
-                }
-            }
-        }
-    }
-
-    @Test
-    public void testVerticalDown() {
-        Objective obj = new Objective("", 1);
-        for (int x = 0; x < 4; x++) {
-            for (int y = 0; y < 3; y++) {
-                for (int y_diff = 1; y + y_diff < 4; y_diff++) {
-                    Location[] expected = new Location[y_diff + 1];
-                    for (int i = 0; i <= y_diff; i++) {
-                        expected[y_diff - i] = new Location(x, y + i);
-                    }
+                    Collections.reverse(Arrays.asList(expected));
                     test(obj, x + "" + (y + y_diff) + "" + x + "" + y, expected);
                 }
             }
@@ -128,6 +104,8 @@ public class FindLeashTest {
                             expected[i + x_diff] = new Location(x + x_diff, y + i);
                         }
                         test(obj, x + "" + y + "" + (x + x_diff) + "" + (y + y_diff), expected);
+                        Collections.reverse(Arrays.asList(expected));
+                        test(obj, (x + x_diff) + "" + (y + y_diff) + "" + x + "" + y, expected);
                     }
                 }
             }
@@ -149,6 +127,8 @@ public class FindLeashTest {
                             expected[y_diff - i + x_diff] = new Location(x + x_diff, y + i);
                         }
                         test(obj, x + "" + (y + y_diff) + "" + (x + x_diff) + "" + y, expected);
+                        Collections.reverse(Arrays.asList(expected));
+                        test(obj, (x + x_diff) + "" + y + "" + x + "" + (y+y_diff), expected);
                     }
                 }
             }
@@ -170,6 +150,8 @@ public class FindLeashTest {
                             expected[i + x_diff] = new Location(x, y + i);
                         }
                         test(obj, (x+x_diff) + "" + y + "" + x + "" + (y + y_diff), expected);
+                        Collections.reverse(Arrays.asList(expected));
+                        test(obj, x + "" + (y+y_diff) + "" + (x+x_diff) + "" + y, expected);
                     }
                 }
             }
@@ -191,6 +173,8 @@ public class FindLeashTest {
                             expected[y_diff - i + x_diff] = new Location(x, y + i);
                         }
                         test(obj, (x+x_diff) + "" + (y+y_diff) + "" + x + "" + y, expected);
+                        Collections.reverse(Arrays.asList(expected));
+                        test(obj, x + "" + y + "" + (x+x_diff) + "" + (y+y_diff), expected);
                     }
                 }
             }
