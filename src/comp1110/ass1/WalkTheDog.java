@@ -419,46 +419,40 @@ public class WalkTheDog {
      * location to the owner location
      */
     public static Location[] findLeash(String placement, Location treeLoc) {
-        // Split Placement
-        // Determine if tree location is in required pos
-        // If yes, set two straight lines
-        // If no, set one straight line
-
         String[] place = splitLoc(placement);
         Location dog = new Location(place[0]);
         Location owner = new Location(place[1]);
         Location[] middle;
 
+        if (dog.manhattanDistance(owner) <= 0) {
+            return new Location[] {dog};
+        }
+
         if (dog.manhattanDistance(treeLoc) < dog.manhattanDistance(owner) &&
                 owner.manhattanDistance(treeLoc) < dog.manhattanDistance(owner)) {
-            if (dog.toPosition() < owner.toPosition()) {
-                middle = concatenate(
-                        concatenate(straightLine(dog, treeLoc), new Location[] {treeLoc})
-                        , straightLine(treeLoc, owner)
-                );
-
-            } else {
-                middle = reverse(
-                        concatenate(
-                                concatenate(straightLine(owner, treeLoc), new Location[] {treeLoc})
-                                , straightLine(treeLoc, dog)
-                        )
-                );
-            }
+            middle = concatenate(concatenate(straightLine(dog, treeLoc), new Location[] {treeLoc}), straightLine(treeLoc, owner));
         } else {
-            if (dog.toPosition() < owner.toPosition()) {
-                middle = straightLine(dog, owner);
-            } else {
-                middle = reverse(straightLine(owner, dog));
+            middle = straightLine(dog, owner);
+
+            if (dog.toPosition() > owner.toPosition()) {
+                middle = reverse(middle);
             }
         }
 
-        return concatenate(concatenate(new Location[] {dog}, middle), new Location[] {owner}); // FIXME Task 10 (D)
+        return concatenate(concatenate(new Location[]{dog}, middle), new Location[]{owner});
     }
 
-    // Constructs a point between two locations, assume the first location is Left/Top
-    private static Location[] straightLine(Location x, Location y) {
-        Location[] ls = new Location[x.manhattanDistance(y)-1];
+    // Constructs a point between two locations
+    private static Location[] straightLine(Location xp, Location yp) {
+        Location[] ls = new Location[xp.manhattanDistance(yp)-1];
+        Location x; Location y;
+
+        if (xp.toPosition() > yp.toPosition()) {
+            x = yp; y = xp;
+        } else {
+            x = xp; y = yp;
+        }
+
         if (x.getX() == y.getX()) {
             for (int i = 0; i < ls.length; i++) {
                 ls[i] = new Location(x.getX()+""+(x.getY()+i+1));
