@@ -1,5 +1,6 @@
 package comp1110.ass1;
 
+import java.util.Arrays;
 import java.util.Set;
 
 public class WalkTheDog {
@@ -429,13 +430,18 @@ public class WalkTheDog {
         }
 
         if (dog.manhattanDistance(treeLoc) < dog.manhattanDistance(owner) &&
-                owner.manhattanDistance(treeLoc) < dog.manhattanDistance(owner)) {
+                owner.manhattanDistance(treeLoc) < dog.manhattanDistance(owner) &&
+                !treeLoc.offBoard()) {
             middle = concatenate(concatenate(straightLine(dog, treeLoc), new Location[] {treeLoc}), straightLine(treeLoc, owner));
         } else {
             middle = straightLine(dog, owner);
 
             if (dog.toPosition() > owner.toPosition()) {
                 middle = reverse(middle);
+            }
+
+            if (dog.euclideanDistance(owner) != dog.manhattanDistance(owner) * dog.manhattanDistance(owner)) {
+                middle = new Location[0];
             }
         }
 
@@ -511,7 +517,32 @@ public class WalkTheDog {
      * otherwise
      */
     public boolean isLeashValid(String placement, int leashLength) {
-        return false; // FIXME Task 11 (D)
+        Location[] leash = findLeash(placement, tree);
+        Location l = new Location("55");
+        boolean isValid = true;
+
+        if (!(leashLength == leash.length - 1) || !isPlacementWellFormed(placement)) {
+            return false;
+        }
+
+        isValid = isValid && !leash[0].equals(tree) && !leash[leashLength].equals(tree);
+
+        for (int i = 1; i < leash.length - 1; i++) {
+            l = leash[i];
+            isValid = isValid && !l.equals(cat1) && !l.equals(cat2) && !conflictsWithLeash(l);
+
+            for (Location d: requiredDogLocs) {
+                isValid = isValid && !l.equals(d);
+            }
+            for (Location o: requiredOwnerLocs) {
+                isValid = isValid && !l.equals(o);
+            }
+            for (Piece p: pieces) {
+                isValid = isValid && !l.equals(p.getDogLoc()) && !l.equals(p.getOwnerLoc());
+            }
+        }
+
+        return isValid;
     }
 
     /**
