@@ -1,8 +1,6 @@
 package comp1110.ass1;
 
-import java.util.Arrays;
-import java.util.List;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class WalkTheDog {
@@ -628,7 +626,7 @@ public class WalkTheDog {
     }
 
     // Returns a list of each piece as a placement string, dogs are indexed at 1, owners at 2
-    public String[][] splitPlacementString(String placements) {
+    private String[][] splitPlacementString(String placements) {
         String[] parr = placements.split("");
         String[][] retarr = new String[3][4];
         final int c = parr.length - 2;
@@ -645,7 +643,7 @@ public class WalkTheDog {
     }
 
     // Checks if an element occurs twice in an array
-    public boolean repeats(Object[] arr) {
+    private boolean repeats(Object[] arr) {
         for (int i = 0; i < arr.length; i++) {
             for (int j = i+1; j < arr.length; j++) {
                 if (arr[i].equals(arr[j])) {
@@ -675,7 +673,147 @@ public class WalkTheDog {
      * @return The solution string of the game
      */
     public String solve() {
-        return ""; // FIXME Task 13 (HD)
+        String solution = "";
+
+        final int[] leftovers = new int[]{4 - requiredDogLocs.length, 3 - requiredOwnerLocs.length};
+
+        // Step 1 - Get all possible Dog Locations
+        List<Location> possibleDogLocs = getPossibleLocations(true, List.of());
+
+        possibleDogLocs.addAll(List.of(requiredDogLocs));
+
+        int dogPerms = choose(possibleDogLocs.size(), leftovers[0]);
+        if (dogPerms < 4) {
+            return "";
+        }
+        List<Permutation> perms = permutate(possibleDogLocs, 4);
+
+        // Step 2 - Get all possible owner locations based on dog locations
+        for (Permutation dp: perms) {
+            dp.developSubPermutation(leftovers[1]);
+
+            // Step 3 - Get all possible leash permutations based on dog/owner locations
+            for (Permutation op: dp.subPerms) {
+                op.developSubPermutation(0);
+
+                // Step 4 - There should be only one possible leash placement
+                if (op.subPerms.size() != 0) {
+                    solution = op.subPerms.get(0).placement;
+                }
+            }
+        }
+
+        return solution;
+    }
+
+    private List<Location> getPossibleLocations(boolean isDog, List<Location> perms) {
+        boolean[] eliminate = new boolean[16];
+        List<Location> possible = new LinkedList<>();
+
+        if (!cat1.offBoard()) {
+            for (int i : splat(cat1.toPosition(), isDog)) {
+                eliminate[i] = true;
+            }
+        }
+        if (!cat2.offBoard()) {
+            for (int i: splat(cat2.toPosition(), isDog)) {
+                eliminate[i] = true;
+            }
+        }
+        for (Location l: requiredDogLocs) {
+            System.out.println(l.toPosition());
+            for (int i: splat(l.toPosition(), isDog)) {
+
+                eliminate[i] = true;
+            }
+        }
+        for (Location l: requiredOwnerLocs) {
+            eliminate[l.toPosition()] = true;
+        }
+        if (!tree.offBoard()) { eliminate[tree.toPosition()] = true; }
+        for (Location l: perms) {
+            for (int i: splat(l.toPosition(), isDog)) {
+                eliminate[i] = true;
+            }
+        }
+
+        for (int i = 0; i < 16; i++) {
+            if (eliminate[i]) {
+                possible.add(new Location(i));
+            }
+        }
+
+        return possible;
+    }
+
+    // Every cat and dog peice creates a 'splat' on the board of locations other dogs cannot touch
+    private int[] splat(int pos, boolean isDog) {
+        if (isDog) {
+            int[] positions = new int[]{ pos, pos-1, pos+1, pos-4, pos+4 };
+            if (pos % 4 == 0) { positions[1] = pos; }
+            if (pos % 4 == 3) { positions[2] = pos; }
+            if (pos <= 4) { positions[3] = pos; }
+            if (pos >= 12) { positions[4] = pos; }
+            return positions;
+        }
+        else {
+            return new int[]{ pos };
+        }
+    }
+
+    // Calculates a factorial function
+    private int fac(int n) {
+        int ret = 1;
+        for (int i = 1; i <= n; i++) {
+            ret *= i;
+        }
+        return ret;
+    }
+
+    // Calculates a choose function
+    private int choose(int n, int k) {
+        return fac(n) / (fac(k) * fac(n-k));
+    }
+
+    private List<Permutation> permutate(List<Location> locs, int number) {
+        // TODO Permutations
+        return null;
+    }
+
+    private class Permutation {
+        boolean dogPerm;
+        List<Location> locs;
+        String placement;
+        public List<Permutation> subPerms;
+
+        Permutation(String pls) {
+            this.placement = pls;
+        }
+
+        Permutation(boolean dogPerm, List<Location> locations) {
+            this.locs = locations;
+            this.dogPerm = dogPerm;
+        }
+
+        protected void developSubPermutation(int leftovers) {
+            // Permute on Dog locations (Develop owners)
+            if (dogPerm) {
+                List<Location> possibleOwnerLocs = getPossibleLocations(false, locs);
+
+                possibleOwnerLocs.addAll(List.of(requiredOwnerLocs));
+
+                int oPerms = choose(possibleOwnerLocs.size(), leftovers);
+                if (oPerms < 3) {
+                    subPerms = null;
+                } else {
+                    subPerms = permutate(possibleOwnerLocs, 3);
+                }
+            }
+            // Permute on Owner locations (Develop leashes)
+            else {
+                // TODO Permute on Leash Locations - Eliminate bad ones
+            }
+        }
     }
 }
 
