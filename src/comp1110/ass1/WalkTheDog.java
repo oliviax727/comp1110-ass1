@@ -331,7 +331,7 @@ public class WalkTheDog {
      *     dog or required dog position
      * 3 - The location does not conflict with a leash
      *
-     * @param owner The two-character owner placement string
+     * @param owner The owner placement string
      * @return True if placement string is a valid owner location, False
      * otherwise.
      */
@@ -363,7 +363,7 @@ public class WalkTheDog {
      *     or required owner position
      * 4 - The location does not conflict with a leash
      *
-     * @param dog The two-character dog placement string
+     * @param dog The dog placement string
      * @return True if placement string is a valid dog location, False otherwise.
      */
     public boolean isDogLocationValid(String dog) {
@@ -387,6 +387,7 @@ public class WalkTheDog {
         return !tree.equals(d) && !(cat1.manhattanDistance(d) <= 1)
                 && !(cat2.manhattanDistance(d) <= 1) && !conflictsWithLeash(d) && !conflicts;
     }
+
 
     /**
      * Assuming a valid dog/owner placement string, return an array of locations
@@ -501,12 +502,12 @@ public class WalkTheDog {
      * based on the following conditions:
      *
      * 1 - the placement string is well formed (see README.md)
-     * 2 - the leash must be 'taught', namely the Manhattan distance must be
+     * 2 - the leash must be 'taut', namely the Manhattan distance must be
      *     equal to the leash length
      * 3 - the leash may not be diagonal
      * 4 - the leash may bend at 90 degrees around a tree but otherwise must be
      *     straight
-     * 5 - the leash may not pass over cats, dogs or owners
+     * 5 - the leash may not pass over cats, dogs, owners or required dogs or owners
      * 6 - the leash must not cross another leash
      *
      * Note that there is no requirement to confirm that the dog and owner
