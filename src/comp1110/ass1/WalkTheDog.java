@@ -629,7 +629,7 @@ public class WalkTheDog {
         final int c = parr.length - 2;
 
         retarr[0][3] = parr[c]+parr[c+1]; retarr[1][3] = parr[c]+parr[c+1]; retarr[2][3] = parr[c]+parr[c+1];
-        System.out.println("Dog: " + retarr[0][3]);
+        System.out.println("Dog: " + retarr[0][3]); //fre
 
         for (int i = 0; i < parr.length - 2; i+=4) {
             retarr[0][i/4] = parr[i]+parr[i+1]+parr[i+2]+parr[i+3];
