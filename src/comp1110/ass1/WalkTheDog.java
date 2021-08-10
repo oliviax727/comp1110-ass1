@@ -680,13 +680,11 @@ public class WalkTheDog {
         // Step 1 - Get all possible Dog Locations
         List<Location> possibleDogLocs = getPossibleLocations(true, List.of());
 
-        possibleDogLocs.addAll(List.of(requiredDogLocs));
-
-        int dogPerms = choose(possibleDogLocs.size(), leftovers[0]);
+        long dogPerms = choose(possibleDogLocs.size(), leftovers[0]);
         if (dogPerms < 4) {
             return "";
         }
-        List<Permutation> perms = permutate(possibleDogLocs, 4);
+        List<Permutation> perms = permutate(possibleDogLocs, leftovers[0], true);
 
         // Step 2 - Get all possible owner locations based on dog locations
         for (Permutation dp: perms) {
@@ -775,8 +773,12 @@ public class WalkTheDog {
         return fac(n) / (fac(k) * fac(n-k));
     }
 
-    private List<Permutation> permutate(List<Location> locs, int number) {
+    private List<Permutation> permutate(List<Location> locs, int number, boolean isDog) {
         // TODO Permutations
+
+        // Account for fact that req positions are involved
+        // ADD REQUIRED POS HERE
+
         return null;
     }
 
@@ -800,13 +802,11 @@ public class WalkTheDog {
             if (dogPerm) {
                 List<Location> possibleOwnerLocs = getPossibleLocations(false, locs);
 
-                possibleOwnerLocs.addAll(List.of(requiredOwnerLocs));
-
-                int oPerms = choose(possibleOwnerLocs.size(), leftovers);
+                long oPerms = choose(possibleOwnerLocs.size(), leftovers);
                 if (oPerms < 3) {
-                    subPerms = null;
+                    subPerms = List.of();
                 } else {
-                    subPerms = permutate(possibleOwnerLocs, 3);
+                    subPerms = permutate(possibleOwnerLocs, leftovers, false);
                 }
             }
             // Permute on Owner locations (Develop leashes)
