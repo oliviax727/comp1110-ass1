@@ -1,6 +1,7 @@
 package comp1110.ass1;
 
 import java.util.Arrays;
+import java.util.List;
 import java.util.Set;
 
 public class WalkTheDog {
@@ -581,7 +582,63 @@ public class WalkTheDog {
      * of the board state, False otherwise
      */
     public boolean isSolution(String placements) {
-        return false; // FIXME Task 12 (HD)
+        if (placements.length() != 14) {
+            return false;
+        }
+        System.out.println(placements);
+
+        String[][] pieceMaster = splitPlacementString(placements);
+        List<String> dogLocs = Arrays.asList(pieceMaster[1]);
+        List<String> ownerLocs = Arrays.asList(pieceMaster[2]);
+
+        boolean isSol = true;
+
+        for (Location d: requiredDogLocs) {
+            isSol = isSol && dogLocs.contains(d.toString());
+        }
+        for (Location o: requiredOwnerLocs) {
+            isSol = isSol && ownerLocs.contains(o.toString());
+        }
+        for (String p: pieceMaster[0]) {
+            isSol = isSol && isPlacementWellFormed(p);
+            //Location[] l = new Location[]{new Location(splitLoc(p)[0]), new Location(splitLoc(p)[1])};
+            //isSol = isSol && isLeashValid(p,l[0].manhattanDistance(l[1]));
+        }
+        //for (String d: pieceMaster[2]) {
+        //    isSol = isSol && isDogLocationValid(d);
+        //}
+        /*
+        for (int i = 0; i < 4; i++) {
+            System.out.println(pieceMaster[0][i]);
+            Location d = new Location(pieceMaster[1][i]);
+            Location o = new Location(pieceMaster[2][i]);
+            Piece pe = new Piece(d.manhattanDistance(o));
+            System.out.println(isSol);
+            isSol = isSol && isPlacementValid(pe, pieceMaster[0][i]);
+        }
+        */
+
+        return isSol; // FIXME Task 12 (HD)
+    }
+
+    // Returns a list of each piece as a placement string, dogs are indexed at 2, owners at 1
+    public String[][] splitPlacementString(String placements) {
+        String[] parr = placements.split("");
+        String[][] retarr = new String[3][4];
+        final int c = parr.length - 2;
+
+        retarr[0][3] = parr[c]+parr[c+1]; retarr[1][3] = parr[c]+parr[c+1]; retarr[2][3] = parr[c]+parr[c+1];
+        System.out.println("Dog: " + retarr[0][3]);
+
+        for (int i = 0; i < parr.length - 2; i+=4) {
+            retarr[0][i/4] = parr[i]+parr[i+1]+parr[i+2]+parr[i+3];
+            retarr[1][i/4] = parr[i]+parr[i+1];
+            retarr[2][i/4] = parr[i+2]+parr[i+3];
+            System.out.println("Dog: " + retarr[1][(i+2)/4]);
+            System.out.println("Owner: " + retarr[2][(i+2)/4]);
+        }
+
+        return retarr;
     }
 
     /**
