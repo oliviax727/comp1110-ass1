@@ -3,6 +3,7 @@ package comp1110.ass1;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public class WalkTheDog {
 
@@ -586,7 +587,6 @@ public class WalkTheDog {
         if (placements.length() != 14) {
             return false;
         }
-        System.out.println(placements);
 
         String[][] pieceMaster = splitPlacementString(placements);
         List<String> dogLocs = Arrays.asList(pieceMaster[1]);
@@ -594,52 +594,78 @@ public class WalkTheDog {
 
         boolean isSol = true;
 
+        // Check if each required location is satisfied
         for (Location d: requiredDogLocs) {
             isSol = isSol && dogLocs.contains(d.toString());
         }
         for (Location o: requiredOwnerLocs) {
             isSol = isSol && ownerLocs.contains(o.toString());
         }
-        for (String p: pieceMaster[0]) {
-            isSol = isSol && isPlacementWellFormed(p);
-            //Location[] l = new Location[]{new Location(splitLoc(p)[0]), new Location(splitLoc(p)[1])};
-            //isSol = isSol && isLeashValid(p,l[0].manhattanDistance(l[1]));
-        }
-        //for (String d: pieceMaster[2]) {
-        //    isSol = isSol && isDogLocationValid(d);
-        //}
-        /*
+
+        // Determine if placements don't clash with objective/leash is correct length
         for (int i = 0; i < 4; i++) {
-            System.out.println(pieceMaster[0][i]);
             Location d = new Location(pieceMaster[1][i]);
             Location o = new Location(pieceMaster[2][i]);
-            Piece pe = new Piece(d.manhattanDistance(o));
-            System.out.println(isSol);
+            final int md = d.manhattanDistance(o);
+            Piece pe = new Piece(md);
             isSol = isSol && isPlacementValid(pe, pieceMaster[0][i]);
+            isSol = isSol && (md == (3 - i));
         }
-        */
 
-        return isSol; // FIXME Task 12 (HD)
+        // Checks that owner and dog locations don't clash
+        pieceMaster[2][3] = "";
+        isSol = isSol && !repeats(concatenate(pieceMaster[1], pieceMaster[2]));
+
+        // Checks if dogs are not adjacent
+        List<Location> dL = dogLocs.stream().map(Location::new).collect(Collectors.toList());
+        for (Location l1: dL) {
+            for (Location l2: dL) {
+                isSol = isSol && !(l1.manhattanDistance(l2) == 1);
+            }
+        }
+
+        return isSol;
     }
 
-    // Returns a list of each piece as a placement string, dogs are indexed at 2, owners at 1
+    // Returns a list of each piece as a placement string, dogs are indexed at 1, owners at 2
     public String[][] splitPlacementString(String placements) {
         String[] parr = placements.split("");
         String[][] retarr = new String[3][4];
         final int c = parr.length - 2;
 
         retarr[0][3] = parr[c]+parr[c+1]; retarr[1][3] = parr[c]+parr[c+1]; retarr[2][3] = parr[c]+parr[c+1];
-        System.out.println("Dog: " + retarr[0][3]); //fre
 
         for (int i = 0; i < parr.length - 2; i+=4) {
             retarr[0][i/4] = parr[i]+parr[i+1]+parr[i+2]+parr[i+3];
             retarr[1][i/4] = parr[i]+parr[i+1];
             retarr[2][i/4] = parr[i+2]+parr[i+3];
-            System.out.println("Dog: " + retarr[1][(i+2)/4]);
-            System.out.println("Owner: " + retarr[2][(i+2)/4]);
         }
 
         return retarr;
+    }
+
+    // Checks if an element occurs twice in an array
+    public boolean repeats(Object[] arr) {
+        for (int i = 0; i < arr.length; i++) {
+            for (int j = i+1; j < arr.length; j++) {
+                if (arr[i].equals(arr[j])) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    // Concatenates two string arrays (Generic types don't really work)
+    private static String[] concatenate(String[] a, String[] b) {
+        String[] l = new String[a.length+b.length];
+        for (int i = 0; i < a.length; i++) {
+            l[i] = a[i];
+        }
+        for (int i = 0; i < b.length; i++) {
+            l[i+a.length] = b[i];
+        }
+        return l;
     }
 
     /**
