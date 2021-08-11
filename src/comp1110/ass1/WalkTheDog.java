@@ -2,6 +2,7 @@ package comp1110.ass1;
 
 import java.util.*;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 public class WalkTheDog {
 
@@ -684,15 +685,15 @@ public class WalkTheDog {
         if (dogPerms < 4) {
             return "";
         }
-        List<Permutation> perms = permutate(possibleDogLocs, leftovers[0], true);
+        List<Permutation> perms = permutate(possibleDogLocs, leftovers[0], List.of(requiredDogLocs), true);
 
         // Step 2 - Get all possible owner locations based on dog locations
         for (Permutation dp: perms) {
-            dp.developSubPermutation(leftovers[1]);
+            dp.developSubPermutation(leftovers[1], null);
 
             // Step 3 - Get all possible leash permutations based on dog/owner locations
             for (Permutation op: dp.subPerms) {
-                op.developSubPermutation(0);
+                op.developSubPermutation(0, dp.locs);
 
                 // Step 4 - There should be only one possible leash placement
                 if (op.subPerms.size() != 0) {
@@ -773,8 +774,20 @@ public class WalkTheDog {
         return fac(n) / (fac(k) * fac(n-k));
     }
 
-    private List<Permutation> permutate(List<Location> locs, int number, boolean isDog) {
+    private List<Permutation> permutate(List<Location> locs, int number, List<Location> fixed, boolean isDog) {
         // TODO Permutations
+
+        List<Permutation> out = new LinkedList<>();
+
+        for (Location l: locs) {
+            //out.add(
+            //        new Permutation(
+                            //isDog,
+                            //Combine with fixed
+
+            //        )
+            //);
+        }
 
         // Account for fact that req positions are involved
         // ADD REQUIRED POS HERE
@@ -797,7 +810,7 @@ public class WalkTheDog {
             this.dogPerm = dogPerm;
         }
 
-        protected void developSubPermutation(int leftovers) {
+        protected void developSubPermutation(int leftovers, List<Location> dogs) {
             // Permute on Dog locations (Develop owners)
             if (dogPerm) {
                 List<Location> possibleOwnerLocs = getPossibleLocations(false, locs);
@@ -806,12 +819,31 @@ public class WalkTheDog {
                 if (oPerms < 3) {
                     subPerms = List.of();
                 } else {
-                    subPerms = permutate(possibleOwnerLocs, leftovers, false);
+                    subPerms = permutate(possibleOwnerLocs, leftovers, List.of(requiredOwnerLocs), false);
                 }
             }
             // Permute on Owner locations (Develop leashes)
             else {
                 // TODO Permute on Leash Locations - Eliminate bad ones
+                boolean[][] validPlacements = new boolean[3][4];
+
+                for (Location o: locs) {
+                    int index = locs.indexOf(o);
+                    int c = 0;
+                    for (Location d: dogs) {
+                        if (isLeashValid(d.toString()+o.toString(), o.manhattanDistance(d))) {
+                            validPlacements[index][c] = true;
+                        }
+                        c++;
+                    }
+                }
+
+                // The structure of the validPlacements Array is as below (example):
+                //      O1  O2  O3  O4
+                // D1 | T   F   T   F
+                // D2 | T   F   F   T
+                // D3 | T   F   F   F
+                // Thus the only valid placement is one that has exactly one true in each row and column
             }
         }
     }
