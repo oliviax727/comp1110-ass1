@@ -668,6 +668,8 @@ public class WalkTheDog {
     }
 
     /**
+     * IMPORTANT!!!! THIS METHOD WAS NOT COMPLETED, BUT ONLY ATTEMPTED
+     *
      * Returns the unique solution string to the boards objective.
      * The format of this string is described in the README.
      *
