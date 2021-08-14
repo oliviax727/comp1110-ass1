@@ -241,7 +241,7 @@ piece is not on the board. To determine what piece the string is referring to
 one should calculate the Manhattan distance between the two encoded locations.
 
 For example, the placement string `"0003101120"` implies that the 
-red piece is placed from location `(0, 0)` to location `(0, 3)` (`"0031"`); the 
+red piece is placed from location `(0, 0)` to location `(0, 3)` (`"0003"`); the 
 yellow piece is not placed (as the Manhattan distance from `(1, 0)` to `(1, 1)`
 is `1`); the blue piece is placed from `(1, 0)` to `(1, 1)` (`"1011"`); and
 the green dog is placed at `(2, 0)` (`"20"`).

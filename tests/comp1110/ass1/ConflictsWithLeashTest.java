@@ -105,7 +105,7 @@ public class ConflictsWithLeashTest {
 
     public static boolean containsLoc(Location[] array, Location loc){
         for (Location l : array) {
-            if (loc.equals(l))
+            if (loc.getX() == l.getX() && loc.getY() == l.getY())
                 return true;
         }
         return false;
